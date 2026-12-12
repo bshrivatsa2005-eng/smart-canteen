@@ -1,0 +1,127 @@
+
+{% extends "base.html" %}
+
+{% block title %}Menu – Smart Canteen{% endblock %}
+
+{% block content %}
+<section class="menu-header">
+    <div class="container">
+        <div class="menu-header-inner">
+            <div>
+                <span class="hero-badge">🍽️ Canteen Menu</span>
+                <h1>Browse Fresh Campus Food</h1>
+                <p class="menu-subtitle">
+                    Search by dish name or description, or filter by category.
+                    Unavailable items cannot be ordered.
+                </p>
+            </div>
+            <div class="menu-summary-pill">
+                Showing <strong>{{ items|length }}</strong>
+                {{ "item" if items|length == 1 else "items" }}
+                {% if selected_category %}
+                    in <strong>{{ selected_category.name }}</strong>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="menu-controls">
+            <form method="get" action="{{ url_for('main.menu') }}"
+                  class="menu-search-form" role="search">
+                {% if selected_category_id %}
+                    <input type="hidden" name="category_id"
+                           value="{{ selected_category_id }}">
+                {% endif %}
+                <label for="menuSearchInput" class="sr-only">Search food items</label>
+                <input
+                    type="search"
+                    id="menuSearchInput"
+                    name="q"
+                    value="{{ search_query }}"
+                    class="search-input"
+                    placeholder="Search items (e.g., dosa, coffee, samosa)..."
+                >
+                <button type="submit" class="btn btn-primary">Search</button>
+                {% if search_query or selected_category_id %}
+                    <a href="{{ url_for('main.menu') }}"
+                       class="btn btn-outline">Reset</a>
+                {% endif %}
+            </form>
+
+            <div class="category-filter-bar" role="navigation"
+                 aria-label="Filter by food category">
+                <a href="{{ url_for('main.menu', q=search_query if search_query else None) }}"
+                   class="filter-pill {% if not selected_category_id %}is-active{% endif %}">
+                    All Categories
+                </a>
+
+                {% for category in categories %}
+                    <a href="{{ url_for('main.menu', category_id=category.id, q=search_query if search_query else None) }}"
+                       class="filter-pill {% if selected_category_id == category.id %}is-active{% endif %}">
+                        <span aria-hidden="true">{{ category.emoji }}</span>
+                        <span>{{ category.name }}</span>
+                    </a>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        {% if items %}
+            <div class="food-grid">
+                {% for item in items %}
+                    <article class="food-card {% if not item.is_available %}is-unavailable{% endif %}">
+                        <div class="food-thumb" aria-hidden="true">
+                            <span class="food-emoji">{{ item.emoji }}</span>
+                            <span class="food-category-pill">{{ item.category_name }}</span>
+                        </div>
+
+                        <div class="food-body">
+                            <div class="food-title-row">
+                                <h3>{{ item.name }}</h3>
+                                {% if item.is_available %}
+                                    <span class="availability-badge">Available</span>
+                                {% else %}
+                                    <span class="availability-badge availability-badge--off">Unavailable</span>
+                                {% endif %}
+                            </div>
+
+                            <p class="food-desc">{{ item.description }}</p>
+
+                            <div class="food-footer">
+                                <span class="food-price">{{ item.price | rupees }}</span>
+
+                                {% if item.is_available %}
+                                    <form method="post"
+                                          action="{{ url_for('cart.add_to_cart', item_id=item.id) }}">
+                                        <button type="submit"
+                                                class="btn btn-primary btn-sm">
+                                            Add to Cart
+                                        </button>
+                                    </form>
+                                {% else %}
+                                    <button type="button"
+                                            class="btn btn-disabled btn-sm"
+                                            disabled
+                                            aria-disabled="true">
+                                        Unavailable
+                                    </button>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </article>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <div class="empty-state-icon" aria-hidden="true">🔍</div>
+                <h2>No matching food items found</h2>
+                <p>Try clearing your search keyword or switching categories.</p>
+                <a href="{{ url_for('main.menu') }}"
+                   class="btn btn-primary">Show All Menu Items</a>
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,65 @@
+
+{% extends "base.html" %}
+
+{% block title %}My Cart – Smart Canteen{% endblock %}
+
+{% block content %}
+<section class="auth-section">
+    <div class="container">
+        <div class="account-card">
+            <h1>My Shopping Cart</h1>
+            <p class="menu-subtitle">Review your food items before placing your order.</p>
+
+            {% if cart_items %}
+                <div class="cart-items">
+                    {% for item in cart_items %}
+                    <div class="info-tile">
+                        <h3>{{ item.name }}</h3>
+                        <p>Price: {{ item.price | rupees }}</p>
+                        <p>Subtotal: <strong>{{ item.subtotal | rupees }}</strong></p>
+
+                        <form method="post"
+                              action="{{ url_for('cart.update_quantity', item_id=item.id) }}">
+                            <label for="quantity-{{ item.id }}">Quantity</label>
+                            <input
+                                type="number"
+                                id="quantity-{{ item.id }}"
+                                name="quantity"
+                                value="{{ item.quantity }}"
+                                min="1"
+                                max="99"
+                                required
+                            >
+                            <button type="submit" class="btn btn-outline">Update</button>
+                        </form>
+
+                        <form method="post"
+                              action="{{ url_for('cart.remove_from_cart', item_id=item.id) }}">
+                            <button type="submit" class="btn btn-outline">Remove</button>
+                        </form>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <div class="info-tile">
+                    <h2>Cart Total: {{ total | rupees }}</h2>
+                    <a href="{{ url_for('main.menu') }}" class="btn btn-outline">
+                        Continue Shopping
+                    </a>
+                    <a href="{{ url_for('orders.checkout') }}" class="btn btn-primary">
+                        Proceed to Checkout
+                    </a>
+                </div>
+            {% else %}
+                <div class="info-tile">
+                    <h2>Your cart is empty</h2>
+                    <p>Add some delicious food from our menu!</p>
+                    <a href="{{ url_for('main.menu') }}" class="btn btn-primary">
+                        Browse Menu
+                    </a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,201 @@
+{% extends "base.html" %}
+
+{% block title %}Smart Canteen – Fresh Campus Food, Ordered Online{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <div class="container hero-grid">
+        <div class="hero-content">
+            <span class="hero-badge">🏫 College Canteen Digital Counter</span>
+            <h1>Skip the Queue. Order Fresh Campus Food Online.</h1>
+            <p class="hero-subtitle">
+                Browse daily canteen favorites, customize your cart from your phone or laptop,
+                receive an instant Order ID, and pay <strong>cash at the counter</strong> when your food is ready.
+            </p>
+            <div class="hero-actions">
+                <a href="{{ url_for('main.menu') }}" class="btn btn-primary btn-lg">Browse Menu</a>
+                <a href="#about" class="btn btn-outline btn-lg">How It Works</a>
+            </div>
+            <div class="hero-highlights">
+                <div class="highlight-pill">⏱️ Quick Counter Pickup</div>
+                <div class="highlight-pill">💵 Cash at Counter Only</div>
+                <div class="highlight-pill">📱 Live Order Tracking</div>
+            </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+            <div class="hero-showcase-card">
+                <div class="showcase-top">
+                    <span class="showcase-status">Today's Fresh Picks</span>
+                    <span class="showcase-tag">Open Now</span>
+                </div>
+                <div class="showcase-items">
+                    <div class="showcase-row">
+                        <span class="showcase-emoji">🫓</span>
+                        <div>
+                            <strong>Masala Dosa</strong>
+                            <small>Hot &amp; crispy with chutney</small>
+                        </div>
+                        <span class="showcase-price">₹45.00</span>
+                    </div>
+                    <div class="showcase-row">
+                        <span class="showcase-emoji">☕</span>
+                        <div>
+                            <strong>Cold Coffee</strong>
+                            <small>Chilled campus favorite</small>
+                        </div>
+                        <span class="showcase-price">₹40.00</span>
+                    </div>
+                    <div class="showcase-row">
+                        <span class="showcase-emoji">🥟</span>
+                        <div>
+                            <strong>Crispy Samosa</strong>
+                            <small>2 pcs with mint chutney</small>
+                        </div>
+                        <span class="showcase-price">₹20.00</span>
+                    </div>
+                </div>
+                <div class="showcase-footer">
+                    <span>Order ID Example: <strong>SC-20261210-0001</strong></span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Food Categories Section -->
+<section class="section" id="categories">
+    <div class="container">
+        <div class="section-header">
+            <h2>Explore Food Categories</h2>
+            <p>Choose from freshly prepared snacks, wholesome meals, refreshing drinks, and sweet desserts.</p>
+        </div>
+
+        <div class="categories-grid">
+            {% for category in categories %}
+            <a href="{{ url_for('main.menu', category_id=category.id) }}" class="category-card">
+                <div class="category-emoji" aria-hidden="true">{{ category.emoji }}</div>
+                <h3>{{ category.name }}</h3>
+                <p>{{ category.description }}</p>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Featured Food Section (Display-Only Sample Items) -->
+<section class="section section-alt" id="featured-menu">
+    <div class="container">
+        <div class="section-header">
+            <h2>Featured Canteen Menu</h2>
+            <p>Popular campus picks right now. Visit the full menu page to search, filter by category, and check availability.</p>
+        </div>
+
+        <div class="food-grid">
+            {% for item in featured_items %}
+            <article class="food-card">
+                <div class="food-thumb" aria-hidden="true">
+                    <span class="food-emoji">{{ item.emoji }}</span>
+                    <span class="food-category-pill">{{ item.category_name }}</span>
+                </div>
+                <div class="food-body">
+                    <div class="food-title-row">
+                        <h3>{{ item.name }}</h3>
+                        <span class="availability-badge">Available</span>
+                    </div>
+                    <p class="food-desc">{{ item.description }}</p>
+                    <div class="food-footer">
+                        <span class="food-price">{{ item.price | rupees }}</span>
+                        <button
+                            type="button"
+                            class="btn btn-primary btn-sm js-preview-notice"
+                            data-notice="Cart &amp; online ordering will be implemented in Phase 5."
+                        >
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+
+        <div class="section-cta">
+            <a href="{{ url_for('main.menu') }}" class="btn btn-outline btn-lg">View Full Menu &amp; Search</a>
+        </div>
+    </div>
+</section>
+
+<!-- About Section -->
+<section class="section" id="about">
+    <div class="container about-grid">
+        <div class="about-text">
+            <h2>About Smart Canteen</h2>
+            <p>
+                <strong>Smart Canteen</strong> is a local college canteen management and online food ordering web application
+                built to reduce break-time crowding and simplify counter service for both students and canteen staff.
+            </p>
+            <p>
+                Students can check item availability before walking to the counter, build their order online, receive a unique
+                Order ID, and pay in <strong>cash at the canteen counter</strong> when collecting their meal.
+            </p>
+        </div>
+
+        <div class="steps-card">
+            <h3>How It Works</h3>
+            <ol class="steps-list">
+                <li>
+                    <span class="step-num">1</span>
+                    <div>
+                        <strong>Browse &amp; Select</strong>
+                        <p>Explore Snacks, Meals, Beverages, and Desserts with clear prices.</p>
+                    </div>
+                </li>
+                <li>
+                    <span class="step-num">2</span>
+                    <div>
+                        <strong>Place Order &amp; Track</strong>
+                        <p>Receive an Order ID and follow status from Placed to Ready for Pickup.</p>
+                    </div>
+                </li>
+                <li>
+                    <span class="step-num">3</span>
+                    <div>
+                        <strong>Pay Cash &amp; Collect</strong>
+                        <p>Show your Order ID at the counter, pay in cash, and enjoy your food.</p>
+                    </div>
+                </li>
+            </ol>
+        </div>
+    </div>
+</section>
+
+<!-- Student & Staff Account CTA Section -->
+<section class="section section-placeholder" id="auth-placeholder">
+    <div class="container placeholder-banner">
+        {% if g.current_user %}
+            <div>
+                <h3>Signed in as {{ g.current_user.full_name }}</h3>
+                <p>
+                    Your {{ g.current_user.role }} session is active. Explore the canteen menu or view your account details.
+                </p>
+            </div>
+            <div class="hero-actions">
+                <a href="{{ url_for('main.menu') }}" class="btn btn-primary">Browse Menu</a>
+                <a href="{{ url_for('auth.account') }}" class="btn btn-outline">My Account</a>
+            </div>
+        {% else %}
+            <div>
+                <h3>Ready to Get Started?</h3>
+                <p>
+                    Register a Student account or sign in to access your Smart Canteen profile. Canteen staff can use Admin Login.
+                </p>
+            </div>
+            <div class="hero-actions">
+                <a href="{{ url_for('auth.register') }}" class="btn btn-primary">Student Register</a>
+                <a href="{{ url_for('auth.login') }}" class="btn btn-outline">Login</a>
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

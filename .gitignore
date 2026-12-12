@@ -1,0 +1,23 @@
+# Python virtual environment
+venv/
+.venv/
+
+# Python bytecode cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# SQLite database and runtime instance files
+instance/
+*.db
+*.sqlite
+*.sqlite3
+
+# Local environment variable files
+.env
+.env.*
+!.env.example
+
+# IDE / editor files
+.vscode/
+.idea/

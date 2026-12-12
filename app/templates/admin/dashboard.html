@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Portal – Smart Canteen{% endblock %}
+
+{% block content %}
+<section class="auth-section">
+    <div class="container">
+        <div class="account-card">
+            <div class="account-top">
+                <div>
+                    <span class="hero-badge">🛡️ Admin Access Verified</span>
+                    <h1>Smart Canteen Admin Portal</h1>
+                    <p class="menu-subtitle">
+                        Signed in as <strong>{{ admin_user.full_name }}</strong> ({{ admin_user.email }}).
+                    </p>
+                </div>
+                <span class="role-pill role-pill--admin">Admin</span>
+            </div>
+
+            <div class="info-grid">
+                <div class="info-tile">
+                    <span class="info-label">Phase 4 Status</span>
+                    <strong>Role-Based Access Active</strong>
+                    <p class="tile-note">Only users with the Admin role can view this route.</p>
+                </div>
+                <div class="info-tile">
+                    <span class="info-label">Upcoming in Phase 6</span>
+                    <strong>Orders, Menu CRUD &amp; Sales</strong>
+                    <p class="tile-note">Incoming order management, status updates, and daily sales summaries will be added in Phase 6.</p>
+                </div>
+            </div>
+
+            <div class="account-actions">
+                <a href="{{ url_for('main.menu') }}" class="btn btn-primary">View Public Menu</a>
+                <a href="{{ url_for('auth.account') }}" class="btn btn-outline">My Account</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

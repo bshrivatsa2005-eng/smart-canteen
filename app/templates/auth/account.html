@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}My Account – Smart Canteen{% endblock %}
+
+{% block content %}
+<section class="auth-section">
+    <div class="container">
+        <div class="account-card">
+            <div class="account-top">
+                <div>
+                    <span class="hero-badge">👤 Protected Account Page</span>
+                    <h1>{{ user.full_name }}</h1>
+                    <p class="menu-subtitle">You are signed in with a verified local Flask session.</p>
+                </div>
+                <span class="role-pill role-pill--{{ user.role }}">{{ user.role | capitalize }}</span>
+            </div>
+
+            <div class="info-grid">
+                <div class="info-tile">
+                    <span class="info-label">Email Address</span>
+                    <strong>{{ user.email }}</strong>
+                </div>
+                <div class="info-tile">
+                    <span class="info-label">Account Role</span>
+                    <strong>{{ user.role | capitalize }}</strong>
+                </div>
+                {% if user.roll_number %}
+                <div class="info-tile">
+                    <span class="info-label">College Roll Number</span>
+                    <strong>{{ user.roll_number }}</strong>
+                </div>
+                {% endif %}
+                <div class="info-tile">
+                    <span class="info-label">Member Since</span>
+                    <strong>{{ user.created_at }}</strong>
+                </div>
+            </div>
+
+            <div class="account-actions">
+                <a href="{{ url_for('main.menu') }}" class="btn btn-primary">Browse Canteen Menu</a>
+                {% if user.role == 'admin' %}
+                    <a href="{{ url_for('admin.dashboard') }}" class="btn btn-outline">Open Admin Portal</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

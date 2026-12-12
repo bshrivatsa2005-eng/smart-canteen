@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}
+    {% if is_admin_portal %}Admin Login – Smart Canteen{% else %}Login – Smart Canteen{% endif %}
+{% endblock %}
+
+{% block content %}
+<section class="auth-section">
+    <div class="container">
+        <div class="auth-card">
+            <div class="auth-header">
+                {% if is_admin_portal %}
+                    <span class="hero-badge">🛡️ Canteen Staff Portal</span>
+                    <h1>Admin Login</h1>
+                    <p>Sign in with your canteen staff credentials to access the Admin Portal.</p>
+                {% else %}
+                    <span class="hero-badge">🔑 Account Sign In</span>
+                    <h1>Welcome Back to Smart Canteen</h1>
+                    <p>Log in with your email and password to continue.</p>
+                {% endif %}
+            </div>
+
+            <form
+                method="post"
+                action="{% if is_admin_portal %}{{ url_for('auth.admin_login') }}{% else %}{{ url_for('auth.login') }}{% endif %}"
+                class="auth-form"
+                novalidate
+            >
+                {% if next_url %}
+                    <input type="hidden" name="next" value="{{ next_url }}">
+                {% endif %}
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        class="form-control"
+                        value="{{ email }}"
+                        placeholder="{% if is_admin_portal %}admin@canteen.local{% else %}student@college.edu{% endif %}"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        class="form-control"
+                        placeholder="Enter your password"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">
+                    {% if is_admin_portal %}Sign In as Admin{% else %}Sign In{% endif %}
+                </button>
+            </form>
+
+            <div class="auth-footer">
+                {% if is_admin_portal %}
+                    <p>Are you a student? <a href="{{ url_for('auth.login') }}" class="text-link">Use Student Login</a></p>
+                {% else %}
+                    <p>New student? <a href="{{ url_for('auth.register') }}" class="text-link">Create an account</a></p>
+                    <p class="auth-sublink">Canteen staff? <a href="{{ url_for('auth.admin_login') }}" class="text-link">Admin Login</a></p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
